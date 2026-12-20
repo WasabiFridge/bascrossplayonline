@@ -3935,7 +3935,7 @@ function slashArc(x,y,z,yaw,col){if(!scR)return;const m=new THREE.Mesh(new THREE
 function act(a){const lm={slash:650,heavy:850,kick:700,jump:800};if(lm[a]){playClip('b',a,true);actLock=performance.now()+lm[a];}
   const now=performance.now();
   if(CD_MAX[a]){if(now<cdEnd[a])return;cdEnd[a]=now+CD_MAX[a];}
-  if(a==='slash'||a==='heavy'){swT=.26;swMode=a;slashArc(st.bossX,1.25,st.bossZ,st.bossYaw*Math.PI/180,a==='heavy'?0xf97316:0xfde047);}
+  if(a==='slash'||a==='heavy'){swT=.26;swMode=a;slashArc(st.bossX,1.25,st.bossZ,st.bossYaw*Math.PI/180,a==='heavy'?0x075963:0x54ffb5);}
   if(a==='kick'){kckT=.32;}
   if(a==='jump'){if(bY>.02)return;jVel=7.4;}
   if(dev){
@@ -3947,7 +3947,7 @@ function act(a){const lm={slash:650,heavy:850,kick:700,jump:800};if(lm[a]){playC
       const bonus=Math.min(10,(combo-1)*2);
       const dmg=(a==='heavy'?24:(a==='slash'?14:8))+bonus;
       st.vrHp=Math.max(0,st.vrHp-dmg);shk=.16;hitStop=.045;
-      spk(st.vrX,1.3,st.vrZ,a==='kick'?0xa855f7:0xfbbf24,12);
+      spk(st.vrX,1.3,st.vrZ,a==='kick'?0x075963:0x54ffb5,12);
       toast(a.toUpperCase()+' -'+dmg+' HP'+(combo>1?' ('+combo+'x)':''));
       const ang=Math.atan2(st.vrX-st.bossX,st.vrZ-st.bossZ),kb=a==='kick'?2.8:(a==='heavy'?1.6:.7);
       if(a==='kick')vrStun=.7;
@@ -4041,10 +4041,10 @@ function setupSinglePaladin(container, labelText, labelCol, tintHex, onReady){
   });
 }
 function loadPaladins(bM,vM){
-  setupSinglePaladin(bM, myName, '#60a5fa', 0x2563eb, (mx, acts)=>{
+  setupSinglePaladin(bM, myName, '#54ffb5', 0x54ffb5, (mx, acts)=>{
     bMx=mx; bAc=acts; cB=null; playClip('b','idle',false); toast('PALADIN READY!');
   });
-  setupSinglePaladin(vM, 'VR PLAYER', '#f87171', 0xdc2626, (mx, acts)=>{
+  setupSinglePaladin(vM, 'VR PLAYER', '#38bdf8', 0x075963, (mx, acts)=>{
     vMx=mx; vAc=acts; cV=null; playClip('v','idle',false);
   });
 }
@@ -4105,8 +4105,8 @@ function go3D(){
         else if(now>vActLock && Math.random()<.035 && st.bossHp>0 && bY<.5){
           const vMove=Math.random()<.3?'heavy':'slash';
           playClip('v',vMove,true);vActLock=now+750;
-          slashArc(st.vrX,1.25,st.vrZ,st.vrYaw*Math.PI/180,0xef4444);
-          st.bossHp=Math.max(0,st.bossHp-(vMove==='heavy'?12:8));shk=.14;spk(st.bossX,1.3,st.bossZ,0xef4444,8);
+          slashArc(st.vrX,1.25,st.vrZ,st.vrYaw*Math.PI/180,0x075963);
+          st.bossHp=Math.max(0,st.bossHp-(vMove==='heavy'?12:8));shk=.14;spk(st.bossX,1.3,st.bossZ,0x075963,8);
           toast('VR PLAYER '+(vMove==='heavy'?'THRUST':'SLASHED')+' YOU!');
         }
       }
