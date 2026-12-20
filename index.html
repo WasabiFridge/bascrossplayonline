@@ -4011,7 +4011,7 @@ function setupSinglePaladin(container, labelText, labelCol, tintHex, onReady){
         const blade=new THREE.Mesh(new THREE.BoxGeometry(3.8,68,1.2),new THREE.MeshStandardMaterial({color:0x64748b,metalness:.7,roughness:.25}));
         blade.position.set(0,42,0);
         sw.add(grip,guard,blade);
-        sw.rotation.set(Math.PI/2, 0, 0);
+        sw.rotation.set(-Math.PI/2, 0, 0);
         sw.position.set(0, 8, 4);
         m.add(sw);
       }
@@ -4052,7 +4052,7 @@ function go3D(){
   $('login').style.display='none';$('game').style.display='block';
   const ren=new THREE.WebGLRenderer({canvas:$('c3d'),antialias:false,powerPreference:'high-performance'});
   ren.setPixelRatio(1);ren.setSize(innerWidth,innerHeight);
-  const sc=new THREE.Scene();scR=sc;sc.background=new THREE.Color(0x2c1e14);sc.fog=new THREE.FogExp2(0x2c1e14,.014);
+  const sc=new THREE.Scene();scR=sc;sc.background=new THREE.Color(0x38bdf8);sc.fog=new THREE.FogExp2(0x7dd3fc,.011);
   const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,130);
   sc.add(new THREE.HemisphereLight(0xfde68a,0x291d12,0.75));
   const sun=new THREE.DirectionalLight(0xffedd5,0.9);sun.position.set(14,28,12);sc.add(sun);
