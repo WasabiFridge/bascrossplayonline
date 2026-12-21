@@ -4162,10 +4162,10 @@ function go3D(){try{
   window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
   setInterval(()=>{let fx0=mx,fy0=my;if(keys.w)fy0=1;if(keys.s)fy0=-1;if(keys.a)fx0=-1;if(keys.d)fx0=1;if(!dev&&roomC)kvPost({type:'input',mx:fx0.toFixed(2),my:fy0.toFixed(2),turn:td.toFixed(2),sprint:(spr||keys.shift)?'1':'0'});td=0;},120);
   let lt=performance.now();
-  function loop(now){
+  function loop(now){try{
     requestAnimationFrame(loop);const rawDt=Math.min(.05,(now-lt)/1000);lt=now;
     for(const k in CD_MAX){const rem=Math.max(0,cdEnd[k]-now),pct=(rem/CD_MAX[k])*100;$('cd_'+k).style.height=pct+'%';$('cd_'+k).parentElement.classList.toggle('cd',rem>0);}
-    if(hitStop>0){hitStop-=rawDt;ren.render(sc,cam);return;}
+    if(hitStop>0){hitStop-=rawDt;ren.render(sc,cam);}catch(e){toast('ERR: '+e.message);}return;}
     const dt=rawDt;if(comboT>0){comboT-=dt;if(comboT<=0){combo=0;$('comboTag').style.opacity=0;}}
     let fx0=mx,fy0=my;if(keys.w)fy0=1;if(keys.s)fy0=-1;if(keys.a)fx0=-1;if(keys.d)fx0=1;
     if(bY>0||jVel>0){bY+=jVel*dt;jVel-=21*dt;if(bY<=0){bY=0;jVel=0;}}
