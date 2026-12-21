@@ -3977,6 +3977,25 @@ function joinRanked(){
   }).catch(()=>{});
 }
 
+
+function setName(){const v=$('nameIn').value.trim();localStorage.setItem('basName',v);myName=v?v.toUpperCase():'PLAYER';$('pNameHud').textContent=myName;updStats();}
+function toast(m){const b=$('msg');b.textContent=m;b.style.opacity=1;clearTimeout(b._t);b._t=setTimeout(()=>b.style.opacity=0,750);}
+function kvPost(obj){if(!roomC)return;fetch('https://bascrossplay-relay.waseemofraij.workers.dev/guest?code='+roomC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}).then(r=>r.json()).then(d=>{if(d.ok&&d.state)st=d.state;}).catch(()=>{});}
+function startSilentBot(){dev=true;go3D();toast('MATCH FOUND!');}
+function joinRandom(){setName();isRanked=false;$('err').textContent='Searching for VR match...';fetch('https://bascrossplay-relay.waseemofraij.workers.dev/random').then(r=>r.json()).then(d=>{if(d.ok&&d.code){roomC=d.code;if(d.state)st=d.state;go3D();act('spawn');toast('MATCH FOUND!');kvTimer=setInterval(()=>kvPost({type:'poll'}),120);}else startSilentBot();}).catch(()=>startSilentBot());}
+function devGo(){if($('devPw').value!=='694201'){$('devErr').textContent='Wrong password';return;}setName();isRanked=false;$('devModal').style.display='none';dev=true;go3D();toast('60FPS ARENA READY!');}
+function join(){const c=$('codeIn').value.trim();if(c.length!==4){$('err').textContent='Enter 4 digits';return;}setName();isRanked=false;$('err').textContent='Connecting...';fetch('https://bascrossplay-relay.waseemofraij.workers.dev/guest?code='+c).then(r=>r.json()).then(d=>{if(!d.ok){$('err').textContent='Wrong Code (Check VR Sign)';return;}roomC=c;go3D();act('spawn');kvTimer=setInterval(()=>kvPost({type:'poll'}),120);}).catch(()=>$('err').textContent='Network Error');}
+function togSpr(e){if(e)e.preventDefault();spr=!spr;$('sprBtn').textContent='SPRINT: '+(spr?'ON':'OFF');$('sprBtn').classList.toggle('on',spr);}
+function togLock(e){if(e)e.preventDefault();camLock=!camLock;$('lockBtn').textContent='LOCK: '+(camLock?'ON':'OFF');$('lockBtn').classList.toggle('on',camLock);}
+function togSfx(e){if(e)e.preventDefault();sfxOn=!sfxOn;$('sfxBtn').textContent='SFX: '+(sfxOn?'ON':'OFF');$('sfxBtn').classList.toggle('on',sfxOn);}
+function cycleSky(e){if(e)e.preventDefault();skyIdx=(skyIdx+1)%3;const names=['DAY','SUNSET','NIGHT'],bg=[0x38bdf8,0xf97316,0x0f172a],fg=[0x7dd3fc,0xfdba74,0x1e293b],si=[.95,.85,.45];$('skyBtn').textContent='SKY: '+names[skyIdx];if(scR){scR.background.setHex(bg[skyIdx]);scR.fog.color.setHex(fg[skyIdx]);if(scSun)scSun.intensity=si[skyIdx];}}
+function cycleZoom(e){if(e)e.preventDefault();zoomIdx=(zoomIdx+1)%3;$('zoomBtn').textContent='ZOOM: '+['NEAR','MID','FAR'][zoomIdx];}
+function togEmotes(e){if(e)e.preventDefault();const b=$('emoteBar');b.style.display=b.style.display==='flex'?'none':'flex';}
+function sendEmote(msg){$('emoteBar').style.display='none';sfx('ko');toast(myName+': '+msg);if(bMeshRef&&scR)popDmg(st.bossX,2.7,st.bossZ,msg,skinCss);}
+function popDmg(x,y,z,txt,col){if(!scR)return;const cv=document.createElement('canvas');cv.width=192;cv.height=64;const cx=cv.getContext('2d');cx.font='900 34px sans-serif';cx.fillStyle='#000';cx.textAlign='center';cx.fillText(txt,98,44);cx.fillStyle=col;cx.fillText(txt,96,42);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true}));sp.position.set(x,y,z);sp.scale.set(1.5,.5,1);scR.add(sp);fx.push({m:sp,t:0,d:.75,vy:1.6,tp:'t'});}
+function spk(x,y,z,c,n=10){if(!scR)return;for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.11),new THREE.MeshBasicMaterial({color:c}));m.position.set(x,y,z);scR.add(m);fx.push({m,t:0,d:.32,vx:(Math.random()-.5)*8,vy:Math.random()*5+2,vz:(Math.random()-.5)*8,tp:'s'});}}
+function slashArc(x,y,z,yaw,col,sc=1){if(!scR)return;const m=new THREE.Mesh(new THREE.RingGeometry(.7*sc,1.4*sc,20,1,0,Math.PI*.9),new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,transparent:true,opacity:.88}));m.position.set(x,y,z);m.rotation.set(Math.PI/2,0,-yaw-Math.PI*.4);scR.add(m);fx.push({m,t:0,d:.24,tp:'a'});}
+
 function startPvp(room,role,oppName,oppElo){
   pvpRoom=room;pvpRole=role;st.bossX=role==='p1'?0:0;st.bossZ=role==='p1'?4:-4;st.vrX=-st.bossX;st.vrZ=-st.bossZ;st.bossHp=100;st.vrHp=100;
   go3D();toast('RANKED 1v1 vs '+oppName+' ('+oppElo+' ELO)');
