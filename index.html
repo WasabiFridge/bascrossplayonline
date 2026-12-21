@@ -3930,7 +3930,7 @@ h1{font-size:1.95rem;color:#fff;margin-bottom:4px;text-align:center;text-shadow:
 
 </script>
 <script>
-let dev=false,spr=false,camLock=true,sfxOn=true,skyIdx=0,zoomIdx=1,rage=0,iFrameUntil=0,bMeshRef=null,scSun=null,scHemi=null,mx=0,my=0,cYaw=0,cPit=.3,td=0,jVel=0,bY=0,shk=0,scR=null,myName='PLAYER',combo=0,comboT=0,hitStop=0,vrStun=0,roomC='',kvTimer=null;
+let zoomIdx=1,scSun=null,bMeshRef=null,iFrameUntil=0,dev=false,spr=false,camLock=true,sfxOn=true,skyIdx=0,zoomIdx=1,rage=0,iFrameUntil=0,bMeshRef=null,scSun=null,scHemi=null,mx=0,my=0,cYaw=0,cPit=.3,td=0,jVel=0,bY=0,shk=0,scR=null,myName='PLAYER',combo=0,comboT=0,hitStop=0,vrStun=0,roomC='',kvTimer=null;
 let skinHex=0x54ffb5,skinCss='#54ffb5',auCtx=null;
 let stats=JSON.parse(localStorage.getItem('basStats')||'{}');stats.kos=stats.kos||0;stats.hits=stats.hits||0;stats.best=stats.best||0;
 const CD_MAX={slash:400,heavy:1100,kick:800,jump:650,slam:1800,dash:900},cdEnd={slash:0,heavy:0,kick:0,jump:0,slam:0,dash:0};
@@ -4127,9 +4127,9 @@ function loadPaladins(bM,vM){
     vMx=mx; vAc=acts; cV=null; playClip('v','idle',false);
   });
 }
-function go3D(){
+function go3D(){try{
   $('login').style.display='none';$('game').style.display='block';
-  const ren=new THREE.WebGLRenderer({canvas:$('c3d'),antialias:false,powerPreference:'high-performance'});
+  const ren=new THREE.WebGLRenderer({canvas:$('c3d'),antialias:true});
   ren.setPixelRatio(1);ren.setSize(innerWidth,innerHeight);
   const sc=new THREE.Scene();scR=sc;sc.background=new THREE.Color(0x38bdf8);sc.fog=new THREE.FogExp2(0x7dd3fc,.01);
   const cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,140);
@@ -4209,4 +4209,4 @@ function go3D(){
     ren.render(sc,cam);
   }
   requestAnimationFrame(loop);
-}</script></body></html>
+}catch(err){console.error(err);toast('3D ERR: '+err.message);}}</script></body></html>
