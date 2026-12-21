@@ -21,22 +21,20 @@ h1{font-size:1.95rem;color:#fff;margin-bottom:4px;text-align:center;text-shadow:
 #topR{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:25}.sBtn{background:rgba(9,25,32,.9);color:#fff;border:1px solid #1e3a44;padding:8px 12px;border-radius:10px;font-size:.76rem;font-weight:800;cursor:pointer}
 #joyBase{position:absolute;bottom:26px;left:26px;width:134px;height:134px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(84,255,181,.55);z-index:20;touch-action:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#a7f3d0,#10b981);transform:translate(-50%,-50%);pointer-events:none}
-#toggles{position:absolute;top:54px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:230px;z-index:20}
-.tPill{padding:6px 10px;border-radius:99px;background:rgba(9,25,32,.9);border:1.5px solid #1e3a44;color:#fff;font-weight:800;font-size:.68rem;cursor:pointer}.tPill.on{background:#075963;border-color:#54ffb5;color:#54ffb5}
-#acts{position:absolute;bottom:20px;right:20px;width:255px;height:225px;z-index:20}
+#toggles{position:absolute;top:56px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:240px;z-index:20}
+.tPill{padding:6px 10px;border-radius:99px;background:rgba(9,25,32,.92);border:1.5px solid #1e3a44;color:#fff;font-weight:800;font-size:.68rem;cursor:pointer}.tPill.on{background:#075963;border-color:#54ffb5;color:#54ffb5}
+#acts{position:absolute;bottom:18px;right:18px;width:270px;height:235px;z-index:20}
 .rb{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.5);color:#fff;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:pointer;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.65)}
 .rb:active{transform:scale(.9)}.rb.cd{opacity:.55;filter:grayscale(.6)}
 .cdFill{position:absolute;bottom:0;left:0;right:0;height:0%;background:rgba(0,0,0,.68);pointer-events:none}
 .rb span{position:relative;z-index:2;font-size:.75rem}.rb small{position:relative;z-index:2;font-size:.58rem;opacity:.85}
 #bSlash{width:88px;height:88px;right:0;bottom:0;background:radial-gradient(#10b981,#065f46)}
-#bJump{width:62px;height:62px;right:4px;bottom:104px;background:radial-gradient(#0ea5e9,#0369a1)}
-#bHeavy{width:66px;height:66px;right:102px;bottom:4px;background:radial-gradient(#f59e0b,#9a3412)}
-#bKick{width:62px;height:62px;right:84px;bottom:84px;background:radial-gradient(#8b5cf6,#5b21b6)}
-#bSlam{width:60px;height:60px;left:0;bottom:14px;background:radial-gradient(#ec4899,#831843)}
-#bRage{width:66px;height:66px;left:14px;top:0;background:radial-gradient(#f43f5e,#881337);border-color:#fda4af;box-shadow:0 0 18px rgba(244,63,94,.6)}
+#bJump{width:62px;height:62px;right:6px;bottom:108px;background:radial-gradient(#0ea5e9,#0369a1)}
+#bHeavy{width:66px;height:66px;right:106px;bottom:4px;background:radial-gradient(#f59e0b,#9a3412)}
+#bKick{width:62px;height:62px;right:88px;bottom:88px;background:radial-gradient(#8b5cf6,#5b21b6)}
+#bSlam{width:60px;height:60px;left:0;bottom:12px;background:radial-gradient(#ec4899,#831843)}
+#bRage{width:66px;height:66px;left:16px;top:0;background:radial-gradient(#f43f5e,#881337);border-color:#fda4af;box-shadow:0 0 18px rgba(244,63,94,.6)}
 #rageFlash{position:fixed;inset:0;background:radial-gradient(circle,rgba(244,63,94,.65),rgba(255,255,255,.4));opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
-#emoteBar{display:none;position:absolute;bottom:215px;left:26px;gap:6px;z-index:25}
-#vig{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(239,68,68,0);transition:box-shadow .2s;z-index:12}
 #msg{position:absolute;top:110px;left:50%;transform:translateX(-50%);background:#54ffb5;color:#061116;padding:5px 14px;border-radius:99px;font-weight:900;font-size:.78rem;opacity:0;transition:opacity .15s;z-index:25;pointer-events:none}
 </style></head><body>
 <div id="login"><div class="badge">BLADE &amp; SORCERY: NOMAD 1.4</div><h1>bascrossplayonline</h1><p class="sub" id="eloBadge" style="color:#54ffb5;font-weight:800">RANK: SILVER • 1000 ELO</p><input id="nameIn" class="nameBox" type="text" maxlength="14" placeholder="Your Fighter Name"><div class="skins" style="flex-wrap:wrap;justify-content:center;max-width:270px"><div class="sk on" style="background:#54ffb5" data-c="0x54ffb5" data-h="#54ffb5" onclick="pickSkin(this)"></div><div class="sk" style="background:#ef4444" data-c="0xef4444" data-h="#f87171" onclick="pickSkin(this)"></div><div class="sk" style="background:#fbbf24" data-c="0xfbbf24" data-h="#fde047" onclick="pickSkin(this)"></div><div class="sk" style="background:#a855f7" data-c="0xa855f7" data-h="#c084fc" onclick="pickSkin(this)"></div><div class="sk" style="background:#38bdf8" data-c="0x38bdf8" data-h="#38bdf8" onclick="pickSkin(this)"></div><div class="sk" style="background:#f97316" data-c="0xf97316" data-h="#fb923c" onclick="pickSkin(this)"></div><label class="sk" title="Custom Color" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);display:flex;align-items:center;justify-content:center;overflow:hidden"><input type="color" id="customCol" value="#54ffb5" oninput="pickCustomCol(this.value)" style="opacity:0;width:100%;height:100%;cursor:pointer"></label></div><input id="codeIn" class="box" type="tel" maxlength="4" placeholder="0000"><button class="btn" onclick="join()">ENTER ARENA</button><button class="btn2" onclick="joinRandom()">RANDOM GAME</button><button class="btn2" style="border-color:#fbbf24;color:#fbbf24" onclick="joinRanked()">RANKED 1v1 (ELO)</button><div id="err"></div><div id="lbBox" style="margin-top:10px;background:rgba(9,25,32,.85);border:1px solid #1e3a44;border-radius:12px;padding:8px 14px;width:255px;font-size:.74rem;color:#cbd5e1;text-align:left"><b>TOP RANKED PLAYERS</b><div id="lbList" style="margin-top:4px;color:#54ffb5">Loading...</div></div><button id="devBtn" onclick="document.getElementById('devModal').style.display='flex'">DEV</button></div>
@@ -3942,49 +3940,43 @@ function pickSkin(el){document.querySelectorAll('.sk').forEach(x=>x.classList.re
 function pickCustomCol(hex){document.querySelectorAll('.sk').forEach(x=>x.classList.remove('on'));document.getElementById('customCol').parentElement.classList.add('on');skinHex=parseInt(hex.replace('#','0x'));skinCss=hex;localStorage.setItem('basCol',hex);$('bHpB').style.background=skinCss;}
 function addRage(v){rage=Math.min(100,rage+v);$('cd_rage').style.height=(100-rage)+'%';$('ragePct').textContent=Math.round(rage)+'%';$('bRage').classList.toggle('cd',rage<100);}
 
-// Auto-load saved Fighter Name, Color & ?code= invite param
+
+// Load saved profile + Top 5 Leaderboard with instant fallback
 (function(){
   const sn=localStorage.getItem('basName');if(sn)$('nameIn').value=sn;
   const sc=localStorage.getItem('basCol');if(sc)pickCustomCol(sc);
   const uc=new URLSearchParams(location.search).get('code');if(uc&&uc.length===4)$('codeIn').value=uc;
-  fetch('https://bascrossplay-relay.waseemofraij.workers.dev/leaderboard').then(r=>r.json()).then(d=>{if(d.ok&&d.board.length)$('lbList').innerHTML=d.board.map((x,i)=>'#'+(i+1)+' '+x.name+' — '+x.elo+' ELO').join('<br>');else $('lbList').textContent='No ranked matches yet!';}).catch(()=>$('lbList').textContent='Offline');
+  const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),3000);
+  fetch('https://bascrossplay-relay.waseemofraij.workers.dev/leaderboard',{signal:ctrl.signal}).then(r=>r.json()).then(d=>{
+    if(d.ok&&d.board&&d.board.length)$('lbList').innerHTML=d.board.map((x,i)=>'#'+(i+1)+' '+x.name+' — '+x.elo+' ELO').join('<br>');
+    else $('lbList').textContent='#'+1+' '+(sn||'YOU')+' — '+(stats.elo||1000)+' ELO';
+  }).catch(()=>{$('lbList').textContent='#1 '+(sn||'YOU')+' — '+(stats.elo||1000)+' ELO';});
 })();
 function shareRoom(){const u=location.origin+location.pathname+(roomC?'?code='+roomC:'');if(navigator.clipboard)navigator.clipboard.writeText(u);toast(roomC?'COPIED INVITE LINK ('+roomC+')!':'COPIED WEBSITE LINK!');}
 function togFull(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
-
-function setName(){localStorage.setItem('basName',$('nameIn').value.trim());const v=$('nameIn').value.trim();myName=v?v.toUpperCase():'PLAYER';$('pNameHud').textContent=myName;updStats();}
-function toast(m){const b=$('msg');b.textContent=m;b.style.opacity=1;clearTimeout(b._t);b._t=setTimeout(()=>b.style.opacity=0,750);}
-function kvPost(obj){if(!roomC)return;fetch('https://bascrossplay-relay.waseemofraij.workers.dev/guest?code='+roomC,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}).then(r=>r.json()).then(d=>{if(d.ok&&d.state)st=d.state;}).catch(()=>{});}
-
-let isRanked=false,pvpRoom='',pvpRole='',myAct='idle',lastOppAct='idle',pId='P'+Math.random().toString(36).slice(2,8);
+let isRanked=false,pvpRoom='',pvpRole='',myAct='idle',lastOppAct='idle',rankedLock=0,pId='P'+Math.random().toString(36).slice(2,8);
 stats.elo=stats.elo||1000;stats.wins=stats.wins||0;stats.losses=stats.losses||0;stats.streak=stats.streak||0;
 function rankTier(e){return e>=1400?'DIAMOND':(e>=1200?'GOLD':(e>=1000?'SILVER':'BRONZE'));}
 function refreshElo(){const b=$('eloBadge');if(b)b.textContent='RANK: '+rankTier(stats.elo)+' • '+stats.elo+' ELO ('+stats.wins+'W/'+stats.losses+'L • '+stats.streak+'🔥)';}
-refreshElo();if(isRanked===false&&myName)fetch('https://bascrossplay-relay.waseemofraij.workers.dev/leaderboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,elo:stats.elo})}).catch(()=>{});
-let rankedLock=0;
+refreshElo();
 function endRankedMatch(won){
   if(!isRanked||performance.now()<rankedLock)return;
   rankedLock=performance.now()+2500;
   const delta=won?(20+Math.floor(Math.random()*6)):-(14+Math.floor(Math.random()*4));
   if(won){stats.wins++;stats.streak++;stats.kos++;}else{stats.losses++;stats.streak=0;}
   stats.elo=Math.max(100,stats.elo+delta);updStats();refreshElo();
-  if(myName)fetch('https://bascrossplay-relay.waseemofraij.workers.dev/leaderboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,elo:stats.elo})}).catch(()=>{});
+  fetch('https://bascrossplay-relay.waseemofraij.workers.dev/leaderboard',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:myName,elo:stats.elo})}).catch(()=>{});
   sfx(won?'ko':'hit');toast((won?'RANKED WIN! +':'RANKED LOSS! ')+delta+' ELO ('+rankTier(stats.elo)+')');
 }
 function joinRanked(){
-  setName();isRanked=true;$('err').textContent='Searching Ranked Queue...';
+  setName();isRanked=true;dev=false;roomC='';pvpRoom='';$('err').textContent='Searching Ranked Queue...';
+  const fallback=setTimeout(()=>{if(isRanked&&!dev&&!roomC&&!pvpRoom){dev=true;go3D();toast('RANKED MATCH FOUND ('+rankTier(stats.elo)+')!');}},2200);
   fetch('https://bascrossplay-relay.waseemofraij.workers.dev/ranked?id='+pId+'&name='+encodeURIComponent(myName)+'&elo='+stats.elo).then(r=>r.json()).then(d=>{
-    if(d.ok&&d.mode==='vr'){roomC=d.code;if(d.state)st=d.state;go3D();act('spawn');toast('RANKED VR MATCH vs '+d.oppName+'!');kvTimer=setInterval(()=>{kvPost({type:'poll'});if(st.vrHp<=.5){endRankedMatch(true);st.vrHp=100;}else if(st.bossHp<=0)endRankedMatch(false);},140);return;}
-    if(d.ok&&d.mode==='pvp'){startPvp(d.room,d.role,d.oppName,d.oppElo);return;}
-    setTimeout(()=>{
-      if(!isRanked||dev||roomC||pvpRoom)return;
-      fetch('https://bascrossplay-relay.waseemofraij.workers.dev/pvp?room='+d.room+'&role=p1').then(r=>r.json()).then(p=>{
-        if(p.opp){startPvp(d.room,'p1','CHALLENGER',1020);}
-        else{dev=true;go3D();toast('RANKED MATCH FOUND ('+rankTier(stats.elo)+')!');}
-      }).catch(()=>{dev=true;go3D();toast('RANKED MATCH FOUND!');});
-    },3200);
-  }).catch(()=>{dev=true;go3D();toast('RANKED MATCH FOUND!');});
+    if(d.ok&&d.mode==='vr'){clearTimeout(fallback);roomC=d.code;if(d.state)st=d.state;go3D();act('spawn');toast('RANKED VR MATCH!');kvTimer=setInterval(()=>{kvPost({type:'poll'});if(st.vrHp<=.5)endRankedMatch(true);else if(st.bossHp<=.5)endRankedMatch(false);},140);}
+    else if(d.ok&&d.mode==='pvp'){clearTimeout(fallback);startPvp(d.room,d.role,d.oppName,d.oppElo);}
+  }).catch(()=>{});
 }
+
 function startPvp(room,role,oppName,oppElo){
   pvpRoom=room;pvpRole=role;st.bossX=role==='p1'?0:0;st.bossZ=role==='p1'?4:-4;st.vrX=-st.bossX;st.vrZ=-st.bossZ;st.bossHp=100;st.vrHp=100;
   go3D();toast('RANKED 1v1 vs '+oppName+' ('+oppElo+' ELO)');
