@@ -37,7 +37,7 @@ h1{font-size:1.95rem;color:#fff;margin-bottom:4px;text-align:center;text-shadow:
 </style></head><body>
 <div id="login"><div class="badge">BLADE &amp; SORCERY: NOMAD 1.4</div><h1>bascrossplayonline</h1><p class="sub" id="eloBadge" style="color:#54ffb5;font-weight:800">RANK: SILVER • 1000 ELO</p><input id="nameIn" class="nameBox" type="text" maxlength="14" placeholder="Your Fighter Name"><div class="skins"><div class="sk on" style="background:#54ffb5" data-c="0x54ffb5" data-h="#54ffb5" onclick="pickSkin(this)"></div><div class="sk" style="background:#ef4444" data-c="0xef4444" data-h="#f87171" onclick="pickSkin(this)"></div><div class="sk" style="background:#fbbf24" data-c="0xfbbf24" data-h="#fde047" onclick="pickSkin(this)"></div><div class="sk" style="background:#a855f7" data-c="0xa855f7" data-h="#c084fc" onclick="pickSkin(this)"></div></div><input id="codeIn" class="box" type="tel" maxlength="4" placeholder="0000"><button class="btn" onclick="join()">ENTER ARENA</button><button class="btn2" onclick="joinRandom()">RANDOM GAME</button><button class="btn2" style="border-color:#fbbf24;color:#fbbf24" onclick="joinRanked()">RANKED 1v1 (ELO)</button><div id="err"></div><div id="lbBox" style="margin-top:8px;background:rgba(9,25,32,.85);border:1px solid #1e3a44;border-radius:12px;padding:8px 14px;width:255px;font-size:.74rem;color:#cbd5e1;text-align:left"><b>TOP RANKED PLAYERS</b><div id="lbList" style="margin-top:4px;color:#54ffb5">Loading...</div></div><button id="devBtn" onclick="document.getElementById('devModal').style.display='flex'">DEV</button></div>
 <div id="devModal"><div id="devCard"><h3 style="color:#54ffb5;margin-bottom:10px">Arena Dev Simulator</h3><input id="devPw" class="box" style="width:100%;font-size:1.3rem" type="password" placeholder="Password"><button class="btn" style="width:100%;margin-bottom:8px" onclick="devGo()">LAUNCH SIMULATOR</button><button class="sBtn" style="width:100%" onclick="document.getElementById('devModal').style.display='none'">Cancel</button><div id="devErr" style="color:#f87171;font-size:.85rem;margin-top:8px"></div></div></div>
-<div id="game"><canvas id="c3d"></canvas><div id="camZone"></div><div id="hud"><div class="hpC"><div class="hpT"><span>VR PLAYER</span><span id="vHpT">100%</span></div><div class="hpTr"><div id="vHpB" class="hpB" style="background:#075963"></div></div></div><div class="vsTag">VS</div><div class="hpC"><div class="hpT"><span id="pNameHud">PLAYER</span><span id="bHpT">100%</span></div><div class="hpTr"><div id="bHpB" class="hpB" style="background:#54ffb5"></div></div></div></div><div id="statsBar">KOs: 0 • HITS: 0 • BEST COMBO: 0x</div><div id="comboTag">2x COMBO!</div><div id="msg">READY</div><div id="topR"><button class="sBtn" onclick="act('spawn')">Respawn</button><button class="sBtn" onclick="location.reload()">Exit</button></div><div id="toggles"><button id="sprBtn" class="tPill" onclick="togSpr(event)">SPRINT: OFF</button><button id="lockBtn" class="tPill on" onclick="togLock(event)">LOCK: ON</button><button id="sfxBtn" class="tPill on" onclick="togSfx(event)">SFX: ON</button><button id="skyBtn" class="tPill" onclick="cycleSky(event)">SKY: DAY</button><button id="zoomBtn" class="tPill" onclick="cycleZoom(event)">ZOOM: MID</button><button class="tPill" onclick="togEmotes(event)">EMOTE</button></div><div id="emoteBar" style="display:none;position:absolute;top:125px;left:12px;gap:6px;z-index:25"><button class="tPill" onclick="sendEmote('GG!')">GG!</button><button class="tPill" onclick="sendEmote('TOO SLOW!')">TOO SLOW!</button><button class="tPill" onclick="sendEmote('1v1 ME!')">1v1 ME!</button></div><div id="joyBase"><div id="joyKnob"></div></div><div id="acts"><button id="bJump" class="rb" data-a="jump"><div class="cdFill" id="cd_jump"></div><span>JUMP</span><small>0.6s</small></button><button id="bKick" class="rb" data-a="kick"><div class="cdFill" id="cd_kick"></div><span>KICK</span><small>0.8s</small></button><button id="bSlam" class="rb" data-a="slam"><div class="cdFill" id="cd_slam"></div><span>SLAM</span><small>1.8s</small></button><button id="bFire" class="rb" data-a="fire" style="width:62px;height:62px;left:18px;top:4px;background:radial-gradient(#f97316,#9a3412);border-color:#fdba74"><div class="cdFill" id="cd_fire"></div><span>FIRE</span><small>1.5s</small></button><button id="bHeavy" class="rb" data-a="heavy"><div class="cdFill" id="cd_heavy"></div><span>THRUST</span><small>1.1s</small></button><button id="bSlash" class="rb" data-a="slash"><div class="cdFill" id="cd_slash"></div><span>SLASH</span><small>0.4s</small></button></div></div>
+<div id="game"><canvas id="c3d"></canvas><div id="camZone"></div><div id="hud"><div class="hpC"><div class="hpT"><span>VR PLAYER</span><span id="vHpT">100%</span></div><div class="hpTr"><div id="vHpB" class="hpB" style="background:#075963"></div></div></div><div class="vsTag">VS</div><div class="hpC"><div class="hpT"><span id="pNameHud">PLAYER</span><span id="bHpT">100%</span></div><div class="hpTr"><div id="bHpB" class="hpB" style="background:#54ffb5"></div></div></div></div><div id="statsBar">KOs: 0 • HITS: 0 • BEST COMBO: 0x</div><div id="comboTag">2x COMBO!</div><div id="msg">READY</div><div id="topR"><button class="sBtn" onclick="act('spawn')">Respawn</button><button class="sBtn" onclick="location.reload()">Exit</button></div><div id="toggles"><button id="sprBtn" class="tPill" onclick="togSpr(event)">SPRINT: OFF</button><button id="lockBtn" class="tPill on" onclick="togLock(event)">LOCK: ON</button><button id="sfxBtn" class="tPill on" onclick="togSfx(event)">SFX: ON</button><button id="skyBtn" class="tPill" onclick="cycleSky(event)">SKY: DAY</button><button id="zoomBtn" class="tPill" onclick="cycleZoom(event)">ZOOM: MID</button><button class="tPill" onclick="togEmotes(event)">EMOTE</button></div><div id="emoteBar" style="display:none;position:absolute;top:125px;left:12px;gap:6px;z-index:25"><button class="tPill" onclick="sendEmote('GG!')">GG!</button><button class="tPill" onclick="sendEmote('TOO SLOW!')">TOO SLOW!</button><button class="tPill" onclick="sendEmote('1v1 ME!')">1v1 ME!</button></div><div id="joyBase"><div id="joyKnob"></div></div><div id="acts"><button id="bJump" class="rb" data-a="jump"><div class="cdFill" id="cd_jump"></div><span>JUMP</span><small>0.6s</small></button><button id="bKick" class="rb" data-a="kick"><div class="cdFill" id="cd_kick"></div><span>KICK</span><small>0.8s</small></button><button id="bSlam" class="rb" data-a="slam"><div class="cdFill" id="cd_slam"></div><span>SLAM</span><small>1.8s</small></button><button id="bFire" class="rb" data-a="fire" style="width:62px;height:62px;left:18px;top:4px;background:radial-gradient(#f97316,#9a3412);border-color:#fdba74"><div class="cdFill" id="cd_fire"></div><span>FIRE</span><small>1.5s</small></button><button id="bRage" class="rb cd" data-a="rage" style="width:66px;height:66px;left:16px;top:0;background:radial-gradient(#f43f5e,#881337);border-color:#fda4af"><div class="cdFill" id="cd_rage" style="height:100%"></div><span>RAGE</span><small id="ragePct">0%</small></button><button id="bHeavy" class="rb" data-a="heavy"><div class="cdFill" id="cd_heavy"></div><span>THRUST</span><small>1.1s</small></button><button id="bSlash" class="rb" data-a="slash"><div class="cdFill" id="cd_slash"></div><span>SLASH</span><small>0.4s</small></button></div></div>
 <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 <script>
 /**
@@ -3927,6 +3927,11 @@ h1{font-size:1.95rem;color:#fff;margin-bottom:4px;text-align:center;text-shadow:
 
 </script>
 <script>
+let dev=false,spr=false,camLock=true,mx=0,my=0,cYaw=0,cPit=.3,td=0,jVel=0,bY=0,shk=0,scR=null,myName='PLAYER',combo=0,comboT=0,hitStop=0,vrStun=0,roomC='',kvTimer=null;
+let skinHex=0x54ffb5,skinCss='#54ffb5',auCtx=null;
+let stats=JSON.parse(localStorage.getItem('basStats')||'{}');stats.kos=stats.kos||0;stats.hits=stats.hits||0;stats.best=stats.best||0;
+const CD_MAX={slash:400,heavy:1100,kick:800,jump:650,slam:1800,fire:1500},cdEnd={slash:0,heavy:0,kick:0,jump:0,slam:0,fire:0};
+let st={vrX:0,vrZ:-4.5,vrYaw:0,vrHp:100,bossX:0,bossZ:3.5,bossYaw:180,bossHp:100,bossAlive:true};
 ( function () {
 
 	const _object_pattern = /^[og]\s*(.+)?/; // mtllib file_reference
@@ -8757,6 +8762,12 @@ function mqConnect(code,onReady){
   });
 }
 function kvPost(obj){if(mq&&mq.connected&&roomC)mq.publish('bascrossplay/room/'+roomC+'/cmd',JSON.stringify(obj));}
+
+let customFireMesh=null;
+function normScale(obj,targetSize){const box=new THREE.Box3().setFromObject(obj),sz=new THREE.Vector3();box.getSize(sz);const m=Math.max(sz.x,sz.y,sz.z)||1;obj.scale.multiplyScalar(targetSize/m);const c=new THREE.Vector3();new THREE.Box3().setFromObject(obj).getCenter(c);obj.position.sub(c);return obj;}
+function attachGear(charGrp,swordTpl,shieldTpl){if(!charGrp)return;let rHand=null,lHand=null;charGrp.traverse(o=>{if(o.isBone){const n=o.name.toLowerCase();if(n.includes('righthand')||n.includes('hand_r'))rHand=o;if(n.includes('lefthand')||n.includes('hand_l'))lHand=o;}});if(swordTpl){const sw=swordTpl.clone();sw.rotation.set(Math.PI/2,0,0);(rHand||charGrp).add(sw);if(!rHand)sw.position.set(.45,1.1,.4);}if(shieldTpl){const sh=shieldTpl.clone();sh.rotation.set(0,Math.PI/2,0);(lHand||charGrp).add(sh);if(!lHand)sh.position.set(-.45,1.1,.3);}}
+function loadCustomAssets(sc,bM,vM){try{const objL=new THREE.OBJLoader(),stlL=new THREE.STLLoader(),gltfL=new THREE.GLTFLoader();objL.load('assets/arena.obj',ar=>{ar.traverse(c=>{if(c.isMesh)c.material=new THREE.MeshLambertMaterial({color:0x78716c});});normScale(ar,34);ar.position.y=0;sc.add(ar);});gltfL.load('assets/Fireball.glb',g=>{customFireMesh=normScale(g.scene,.75);});stlL.load('assets/sword.stl',geo=>{geo.computeVertexNormals();const swTpl=normScale(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0xe2e8f0,metalness:.8,roughness:.25})),1.15);attachGear(bM,swTpl,null);attachGear(vM,swTpl,null);});objL.load('assets/shield.obj',sh=>{sh.traverse(c=>{if(c.isMesh)c.material=new THREE.MeshStandardMaterial({color:0x075963,metalness:.6,roughness:.35});});const shTpl=normScale(sh,.75);attachGear(bM,null,shTpl);attachGear(vM,null,shTpl);});}catch(e){}}
+
 function join(){
   const c=$('codeIn').value.trim();if(c.length!==4){$('err').textContent='Enter 4 digits';return;}
   setName();isRanked=false;$('err').textContent='Connecting to VR...';
@@ -8775,19 +8786,15 @@ function act(a){
   if(a==='slash'||a==='heavy'){sfx('whoosh');slashArc(st.bossX,1.25,st.bossZ,st.bossYaw*Math.PI/180,a==='heavy'?0x075963:skinHex);}
   if(a==='slam'){sfx('whoosh');if(bY<=.05)jVel=6.2;slashArc(st.bossX,.3,st.bossZ,st.bossYaw*Math.PI/180,0xec4899,1.6);if(!dev){kvPost({type:'act',a:'jump'});setTimeout(()=>kvPost({type:'act',a:'heavy'}),180);}}
   if(a==='kick')sfx('whoosh');
-  if(a==='fire'){
-    sfx('whoosh');const r=st.bossYaw*Math.PI/180;
-    if(scR){const fb=new THREE.Mesh(new THREE.SphereGeometry(.28,12,12),new THREE.MeshBasicMaterial({color:0xf97316}));fb.position.set(st.bossX+Math.sin(r)*.9,1.35,st.bossZ+Math.cos(r)*.9);scR.add(fb);fx.push({m:fb,t:0,d:1.1,vx:Math.sin(r)*17,vy:0,vz:Math.cos(r)*17,tp:'fb'});}
-    if(!dev)kvPost({type:'act',a:'fire'});
-    return;
-  }
+  if(a==='rage'){if(rage<100){toast('CHARGE RAGE TO 100%!');return;}addRage(-100);sfx('ko');shk=.45;hitStop=.12;slashArc(st.bossX,.4,st.bossZ,st.bossYaw*Math.PI/180,0xf43f5e,2.8);spk(st.bossX,1.3,st.bossZ,0xf43f5e,35);if(dev&&Math.hypot(st.vrX-st.bossX,st.vrZ-st.bossZ)<5.5){st.vrHp=Math.max(0,st.vrHp-45);toast('RAGE BLAST -45 HP!');if(st.vrHp<=.5){if(isRanked)endRankedMatch(true);setTimeout(()=>{{st.vrHp=100;st.vrX=(Math.random()-.5)*10;st.vrZ=-6;}},1100);}}return;}
+  if(a==='fire'){sfx('whoosh');const r=st.bossYaw*Math.PI/180;if(scR){const fb=customFireMesh?customFireMesh.clone():new THREE.Mesh(new THREE.SphereGeometry(.28,12,12),new THREE.MeshBasicMaterial({color:0xf97316}));fb.position.set(st.bossX+Math.sin(r)*.9,1.35,st.bossZ+Math.cos(r)*.9);scR.add(fb);fx.push({m:fb,t:0,d:1.1,vx:Math.sin(r)*17,vy:0,vz:Math.cos(r)*17,tp:'fb'});}if(!dev)kvPost({type:'act',a:'fire'});return;}
   if(a==='jump'){if(bY>.02)return;jVel=7.4;sfx('whoosh');}
   if(dev){
     if(a==='spawn'){st.bossHp=100;st.vrHp=100;st.bossX=0;st.bossZ=3.5;st.vrX=0;st.vrZ=-4.5;combo=0;toast('FIGHTERS RESPAWNED');return;}
     const d=Math.hypot(st.vrX-st.bossX,st.vrZ-st.bossZ);
     if(a==='heavy'||a==='slam'){const r=st.bossYaw*Math.PI/180,nx=st.bossX+Math.sin(r)*1.6,nz=st.bossZ+Math.cos(r)*1.6;if(Math.hypot(nx,nz)<14.8){st.bossX=nx;st.bossZ=nz;}}
     if(['slash','heavy','kick','slam'].includes(a)&&d<3.3){
-      sfx('hit');combo++;comboT=2.3;stats.hits++;if(combo>stats.best)stats.best=combo;updStats();
+      sfx('hit');combo++;comboT=2.3;stats.hits++;addRage(25);if(combo>stats.best)stats.best=combo;updStats();
       $('comboTag').textContent=combo+'x COMBO!';$('comboTag').style.opacity=combo>1?1:0;
       const dmg=(a==='slam'?30:(a==='heavy'?22:(a==='slash'?14:9)))+Math.min(10,(combo-1)*2);
       st.vrHp=Math.max(0,st.vrHp-dmg);shk=.18;hitStop=.045;
@@ -8923,7 +8930,7 @@ function go3D(){
     if(i%4===2){const rk=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.25,.38),woodMat);rk.position.set(Math.sin(a)*15.8,.62,Math.cos(a)*15.8);rk.lookAt(0,.62,0);sc.add(rk);}
   }
   const bM=new THREE.Group(),vM=new THREE.Group();bM.add(mkTag(myName,skinCss));vM.add(mkTag('VR PLAYER','#38bdf8'));sc.add(bM);sc.add(vM);
-  loadPaladins(bM,vM);
+  loadPaladins(bM,vM);loadCustomAssets(sc,bM,vM);
   window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
   setInterval(()=>{let fx0=mx,fy0=my;if(keys.w)fy0=1;if(keys.s)fy0=-1;if(keys.a)fx0=-1;if(keys.d)fx0=1;if(!dev&&roomC)kvPost({type:'input',mx:fx0.toFixed(2),my:fy0.toFixed(2),turn:td.toFixed(2),sprint:(spr||keys.shift)?'1':'0'});td=0;},120);
   let lt=performance.now();
@@ -8952,7 +8959,7 @@ function go3D(){
           const vMove=Math.random()<.3?'heavy':'slash';playClip('v',vMove,true);vActLock=now+750;
           slashArc(st.vrX,1.25,st.vrZ,st.vrYaw*Math.PI/180,0x075963);sfx('hit');
           st.bossHp=Math.max(0,st.bossHp-(vMove==='heavy'?12:8));shk=.14;spk(st.bossX,1.3,st.bossZ,0x075963,8);
-          toast('VR PLAYER '+(vMove==='heavy'?'THRUST':'SLASHED')+' YOU!');if(st.bossHp<=.5&&isRanked)endRankedMatch(false);
+          toast('VR PLAYER '+(vMove==='heavy'?'THRUST':'SLASHED')+' YOU!');
         }
       }
     }
@@ -8964,7 +8971,6 @@ function go3D(){
       const f=fx[i];f.t+=dt;const k=f.t/f.d;
       if(k>=1){sc.remove(f.m);if(f.m.geometry)f.m.geometry.dispose();if(f.m.material)f.m.material.dispose();fx.splice(i,1);continue;}
       if(f.tp==='a'){f.m.material.opacity=Math.max(0,1-k);f.m.scale.setScalar(1+k*.35);}
-      else if(f.tp==='fb'){f.m.position.x+=f.vx*dt;f.m.position.z+=f.vz*dt;spk(f.m.position.x,f.m.position.y,f.m.position.z,0xf97316,1);if(Math.hypot(f.m.position.x-st.vrX,f.m.position.z-st.vrZ)<1.4){sfx('hit');spk(st.vrX,1.3,st.vrZ,0xf97316,18);if(dev){st.vrHp=Math.max(0,st.vrHp-18);toast('FIREBALL HIT -18 HP!');if(st.vrHp<=.5){if(isRanked)endRankedMatch(true);setTimeout(()=>{st.vrHp=100;st.vrX=(Math.random()-.5)*10;st.vrZ=-6;},1100);}}sc.remove(f.m);fx.splice(i,1);}}
       else{f.m.position.x+=f.vx*dt;f.m.position.y+=f.vy*dt;f.vy-=18*dt;f.m.position.z+=f.vz*dt;f.m.scale.setScalar(Math.max(.01,1-k));}
     }
     const cd=(new Array(3.6,5.0,6.8)[zoomIdx]||5.0),sh=shk>0?(shk-=dt,(Math.random()-.5)*.22):0;
